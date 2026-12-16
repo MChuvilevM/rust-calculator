@@ -1,0 +1,49 @@
+name: iOS build
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "ios/**"
+      - ".github/workflows/ios.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "ios/**"
+      - ".github/workflows/ios.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-ios:
+    name: Build iPhone app
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build unsigned iOS app
+        run: |
+          xcodebuild \
+            -project ios/NeonCalculator.xcodeproj \
+            -scheme NeonCalculator \
+            -sdk iphoneos \
+            -configuration Release \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Package app bundle
+        run: |
+          cd build/DerivedData/Build/Products/Release-iphoneos
+          zip -r "$GITHUB_WORKSPACE/Neon-Skull-iOS-unsigned.zip" NeonCalculator.app
+
+      - name: Upload iOS build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: neon-skull-ios-unsigned
+          path: Neon-Skull-iOS-unsigned.zip
+          if-no-files-found: error
+          retention-days: 30
