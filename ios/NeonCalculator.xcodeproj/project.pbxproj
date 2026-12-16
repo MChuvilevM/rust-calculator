@@ -1,0 +1,180 @@
+// !$*UTF8*$!
+{
+    archiveVersion = 1;
+    classes = {};
+    objectVersion = 56;
+    objects = {
+        A10000000000000000000001 /* Project object */ = {
+            isa = PBXProject;
+            attributes = { LastUpgradeCheck = 1600; };
+            buildConfigurationList = A10000000000000000000010;
+            compatibilityVersion = "Xcode 14.0";
+            developmentRegion = en;
+            hasScannedForEncodings = 0;
+            knownRegions = (en, Base);
+            mainGroup = A10000000000000000000002;
+            productRefGroup = A10000000000000000000003;
+            projectDirPath = "";
+            projectRoot = "";
+            targets = (A10000000000000000000020);
+        };
+        A10000000000000000000002 = {
+            isa = PBXGroup;
+            children = (A10000000000000000000004, A10000000000000000000005);
+            sourceTree = "<group>";
+        };
+        A10000000000000000000003 = {
+            isa = PBXGroup;
+            children = (A10000000000000000000006);
+            name = Products;
+            sourceTree = "<group>";
+        };
+        A10000000000000000000004 = {
+            isa = PBXGroup;
+            children = (
+                A10000000000000000000007,
+                A10000000000000000000008,
+                A10000000000000000000009
+            );
+            path = NeonCalculator;
+            sourceTree = "<group>";
+        };
+        A10000000000000000000005 = {
+            isa = PBXGroup;
+            children = (A1000000000000000000000A);
+            name = Products;
+            sourceTree = "<group>";
+        };
+        A10000000000000000000006 = {
+            isa = PBXFileReference;
+            explicitFileType = wrapper.application;
+            includeInIndex = 0;
+            path = NeonCalculator.app;
+            sourceTree = BUILT_PRODUCTS_DIR;
+        };
+        A10000000000000000000007 = {
+            isa = PBXFileReference;
+            lastKnownFileType = sourcecode.swift;
+            path = NeonCalculatorApp.swift;
+            sourceTree = "<group>";
+        };
+        A10000000000000000000008 = {
+            isa = PBXFileReference;
+            lastKnownFileType = sourcecode.swift;
+            path = ContentView.swift;
+            sourceTree = "<group>";
+        };
+        A10000000000000000000009 = {
+            isa = PBXFileReference;
+            lastKnownFileType = text.plist.xml;
+            path = Info.plist;
+            sourceTree = "<group>";
+        };
+        A1000000000000000000000A = {
+            isa = PBXFileReference;
+            lastKnownFileType = wrapper.application;
+            path = NeonCalculator.app;
+            sourceTree = BUILT_PRODUCTS_DIR;
+        };
+        A1000000000000000000000B = {
+            isa = PBXBuildFile;
+            fileRef = A10000000000000000000007;
+        };
+        A1000000000000000000000C = {
+            isa = PBXBuildFile;
+            fileRef = A10000000000000000000008;
+        };
+        A10000000000000000000011 = {
+            isa = PBXSourcesBuildPhase;
+            buildActionMask = 2147483647;
+            files = (A1000000000000000000000B, A1000000000000000000000C);
+            runOnlyForDeploymentPostprocessing = 0;
+        };
+        A10000000000000000000012 = {
+            isa = PBXFrameworksBuildPhase;
+            buildActionMask = 2147483647;
+            files = ();
+            runOnlyForDeploymentPostprocessing = 0;
+        };
+        A10000000000000000000013 = {
+            isa = PBXResourcesBuildPhase;
+            buildActionMask = 2147483647;
+            files = ();
+            runOnlyForDeploymentPostprocessing = 0;
+        };
+        A10000000000000000000020 /* NeonCalculator */ = {
+            isa = PBXNativeTarget;
+            buildConfigurationList = A10000000000000000000030;
+            buildPhases = (
+                A10000000000000000000011,
+                A10000000000000000000012,
+                A10000000000000000000013
+            );
+            buildRules = ();
+            dependencies = ();
+            name = NeonCalculator;
+            productName = NeonCalculator;
+            productReference = A10000000000000000000006;
+            productType = "com.apple.product-type.application";
+        };
+        A10000000000000000000021 = {
+            isa = XCConfigurationList;
+            buildConfigurations = (A10000000000000000000031, A10000000000000000000032);
+            defaultConfigurationIsVisible = 0;
+            defaultConfigurationName = Release;
+        };
+        A10000000000000000000010 = {
+            isa = XCConfigurationList;
+            buildConfigurations = (A10000000000000000000033, A10000000000000000000034);
+            defaultConfigurationIsVisible = 0;
+            defaultConfigurationName = Release;
+        };
+        A10000000000000000000030 = {
+            isa = XCConfigurationList;
+            buildConfigurations = (A10000000000000000000031, A10000000000000000000032);
+            defaultConfigurationIsVisible = 0;
+            defaultConfigurationName = Release;
+        };
+        A10000000000000000000031 /* Debug */ = {
+            isa = XCBuildConfiguration;
+            buildSettings = {
+                CODE_SIGNING_ALLOWED = NO;
+                GENERATE_INFOPLIST_FILE = NO;
+                INFOPLIST_FILE = NeonCalculator/Info.plist;
+                IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+                PRODUCT_BUNDLE_IDENTIFIER = com.example.NeonCalculator;
+                PRODUCT_NAME = "$(TARGET_NAME)";
+                SDKROOT = iphoneos;
+                SWIFT_VERSION = 5.0;
+                TARGETED_DEVICE_FAMILY = "1,2";
+            };
+            name = Debug;
+        };
+        A10000000000000000000032 /* Release */ = {
+            isa = XCBuildConfiguration;
+            buildSettings = {
+                CODE_SIGNING_ALLOWED = NO;
+                GENERATE_INFOPLIST_FILE = NO;
+                INFOPLIST_FILE = NeonCalculator/Info.plist;
+                IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+                PRODUCT_BUNDLE_IDENTIFIER = com.example.NeonCalculator;
+                PRODUCT_NAME = "$(TARGET_NAME)";
+                SDKROOT = iphoneos;
+                SWIFT_VERSION = 5.0;
+                TARGETED_DEVICE_FAMILY = "1,2";
+            };
+            name = Release;
+        };
+        A10000000000000000000033 = {
+            isa = XCBuildConfiguration;
+            buildSettings = { };
+            name = Debug;
+        };
+        A10000000000000000000034 = {
+            isa = XCBuildConfiguration;
+            buildSettings = { };
+            name = Release;
+        };
+    };
+    rootObject = A10000000000000000000001;
+}
