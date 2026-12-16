@@ -1,0 +1,8 @@
+[package]
+name = "rust-calculator"
+version = "0.1.0"
+edition = "2021"
+description = "A simple command-line calculator written in Rust"
+license = "MIT"
+
+[dependencies]
