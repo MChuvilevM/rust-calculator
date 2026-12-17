@@ -1,6 +1,7 @@
+# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
 name: Rust desktop CI and Windows executable
 
-on:
+"on":
   push:
     branches: [main]
   pull_request:
@@ -17,7 +18,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
 
       - name: Install stable Rust
         uses: dtolnay/rust-toolchain@stable
@@ -39,10 +40,21 @@ jobs:
       - name: Build release executable
         run: cargo build --release
 
+      - name: Verify Windows executable
+        shell: pwsh
+        run: |
+          $exe = "target/release/rust-calculator.exe"
+          if (-not (Test-Path -LiteralPath $exe -PathType Leaf)) {
+            Write-Host "Contents of target/release:"
+            Get-ChildItem -LiteralPath "target/release" -Force | Format-Table Name, Length
+            throw "Expected executable was not produced: $exe"
+          }
+          Get-Item -LiteralPath $exe | Format-List FullName, Length
+
       - name: Upload Windows executable
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: rust-calculator-windows-x86_64
-          path: target/release/rust_calculator.exe
+          path: target/release/rust-calculator.exe
           if-no-files-found: error
           retention-days: 30
