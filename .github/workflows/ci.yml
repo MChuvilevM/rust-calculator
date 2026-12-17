@@ -1,4 +1,4 @@
-name: Rust CI and Windows artifact
+name: Rust desktop CI and Windows executable
 
 on:
   push:
@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   windows:
-    name: Check and build Windows executable
+    name: Check, test and build Windows executable
     runs-on: windows-latest
 
     steps:
