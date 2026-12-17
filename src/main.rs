@@ -117,7 +117,6 @@ impl eframe::App for CalculatorApp {
         self.handle_keyboard(ctx);
         let delta = ctx.input(|input| input.unstable_dt).clamp(0.0, 0.05);
         self.update_explosion(delta);
-        self.paint_background(ctx);
         self.show_calculator(ctx);
         self.paint_explosion(ctx);
 
@@ -145,6 +144,10 @@ impl CalculatorApp {
         egui::CentralPanel::default()
             .frame(egui::Frame::default().fill(Color32::TRANSPARENT))
             .show(ctx, |ui| {
+                // Draw the background on the panel's own layer before the widgets.
+                // A separate Order::Background layer can cover CentralPanel contents in egui.
+                self.paint_background(ui);
+
                 let width = ui.available_width().min(430.0);
                 let explosion_origin = ctx.screen_rect().center();
 
@@ -486,9 +489,9 @@ impl CalculatorApp {
         }
     }
 
-    fn paint_background(&self, ctx: &egui::Context) {
-        let rect = ctx.screen_rect();
-        let painter = ctx.layer_painter(LayerId::new(Order::Background, Id::new("neon_bg")));
+    fn paint_background(&self, ui: &egui::Ui) {
+        let rect = ui.max_rect();
+        let painter = ui.painter();
 
         painter.rect_filled(rect, CornerRadius::ZERO, BACKGROUND);
         painter.circle_filled(
