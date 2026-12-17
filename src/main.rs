@@ -205,7 +205,7 @@ impl CalculatorApp {
         painter.rect_stroke(
             rect,
             CornerRadius::same(22),
-            Stroke::new(1.0, Color32::from_rgba_unmultiplied(51, 232, 255, 95)),
+            Stroke::new(1.0_f32, Color32::from_rgba_unmultiplied(51, 232, 255, 95)),
             StrokeKind::Inside,
         );
 
@@ -250,7 +250,7 @@ impl CalculatorApp {
                 rect.left_bottom() + Vec2::new(18.0, -13.0),
                 rect.right_bottom() + Vec2::new(-18.0, -13.0),
             ],
-            Stroke::new(1.0, Color32::from_rgba_unmultiplied(51, 232, 255, 35)),
+            Stroke::new(1.0_f32, Color32::from_rgba_unmultiplied(51, 232, 255, 35)),
         );
     }
 
@@ -277,7 +277,7 @@ impl CalculatorApp {
                             .color(text_color),
                     )
                     .fill(fill)
-                    .stroke(Stroke::new(if *key == "=" { 2.0 } else { 1.0 }, border));
+                    .stroke(Stroke::new(if *key == "=" { 2.0_f32 } else { 1.0_f32 }, border));
 
                     let response = ui.add_sized(Vec2::new(button_width, 62.0), button);
                     if response.clicked() {
@@ -504,7 +504,7 @@ impl CalculatorApp {
         while x < rect.right() {
             painter.line_segment(
                 [Pos2::new(x, rect.top()), Pos2::new(x, rect.bottom())],
-                Stroke::new(1.0, grid_color),
+                Stroke::new(1.0_f32, grid_color),
             );
             x += 42.0;
         }
@@ -513,7 +513,7 @@ impl CalculatorApp {
         while y < rect.bottom() {
             painter.line_segment(
                 [Pos2::new(rect.left(), y), Pos2::new(rect.right(), y)],
-                Stroke::new(1.0, grid_color),
+                Stroke::new(1.0_f32, grid_color),
             );
             y += 42.0;
         }
@@ -576,13 +576,14 @@ impl CalculatorApp {
 }
 
 fn parse_button_operation(key: &str) -> Option<Operation> {
-    match key {
-        "+" => Some(Operation::Add),
-        "−" => Some(Operation::Subtract),
-        "×" => Some(Operation::Multiply),
-        "÷" => Some(Operation::Divide),
-        _ => None,
-    }
+    let symbol = match key {
+        "−" => "-",
+        "×" => "*",
+        "÷" => "/",
+        other => other,
+    };
+
+    Operation::from_symbol(symbol)
 }
 
 fn operation_symbol(operation: Operation) -> &'static str {
@@ -645,7 +646,7 @@ fn draw_skull(painter: &egui::Painter, center: Pos2) {
         32.0,
         Color32::from_rgba_unmultiplied(255, 63, 174, 28),
     );
-    painter.circle_stroke(center, 29.0, Stroke::new(1.5, PINK));
+    painter.circle_stroke(center, 29.0, Stroke::new(1.5_f32, PINK));
     painter.circle_filled(center + Vec2::new(0.0, -5.0), 22.0, bone);
 
     let jaw = Rect::from_center_size(center + Vec2::new(0.0, 13.0), Vec2::new(30.0, 23.0));
@@ -653,7 +654,7 @@ fn draw_skull(painter: &egui::Painter, center: Pos2) {
     painter.rect_stroke(
         jaw,
         CornerRadius::same(7),
-        Stroke::new(1.1, CYAN),
+        Stroke::new(1.1_f32, CYAN),
         StrokeKind::Inside,
     );
 
@@ -664,14 +665,14 @@ fn draw_skull(painter: &egui::Painter, center: Pos2) {
 
     painter.line_segment(
         [center + Vec2::new(0.0, 3.0), center + Vec2::new(-3.0, 9.0)],
-        Stroke::new(2.0, shadow),
+        Stroke::new(2.0_f32, shadow),
     );
     painter.line_segment(
         [
             center + Vec2::new(-7.0, 18.0),
             center + Vec2::new(7.0, 18.0),
         ],
-        Stroke::new(1.1, Color32::from_rgb(112, 148, 162)),
+        Stroke::new(1.1_f32, Color32::from_rgb(112, 148, 162)),
     );
 
     for tooth in [-5.0, 0.0, 5.0] {
@@ -680,7 +681,7 @@ fn draw_skull(painter: &egui::Painter, center: Pos2) {
                 center + Vec2::new(tooth, 18.0),
                 center + Vec2::new(tooth, 23.0),
             ],
-            Stroke::new(1.0, Color32::from_rgb(112, 148, 162)),
+            Stroke::new(1.0_f32, Color32::from_rgb(112, 148, 162)),
         );
     }
 }

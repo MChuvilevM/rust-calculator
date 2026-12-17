@@ -18,7 +18,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@v5
 
       - name: Install stable Rust
         uses: dtolnay/rust-toolchain@stable
@@ -52,7 +52,7 @@ jobs:
           Get-Item -LiteralPath $exe | Format-List FullName, Length
 
       - name: Upload Windows executable
-        uses: actions/upload-artifact@v7.0.2
+        uses: actions/upload-artifact@v5
         with:
           name: rust-calculator-windows-x86_64
           path: target/release/rust-calculator.exe
