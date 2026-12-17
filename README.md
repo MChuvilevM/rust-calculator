@@ -24,14 +24,14 @@ To build the standalone executable:
 cargo fmt --all -- --check
 cargo test --all-targets
 cargo build --release
-.\target\release\rust_calculator.exe
+.\target\release\rust-calculator.exe
 ```
 
-The executable is created at `target\release\rust_calculator.exe`.
+The executable is created at `target\release\rust-calculator.exe`.
 
 ## Download a CI build
 
-Open the pull request or workflow run, scroll to **Artifacts**, and download `rust-calculator-windows-x86_64`. Extract the ZIP and run `rust_calculator.exe`.
+Open the pull request or workflow run, scroll to **Artifacts**, and download `rust-calculator-windows-x86_64`. Extract the ZIP and run `rust-calculator.exe`.
 
 The artifact is a Windows x86_64 build and is retained by GitHub Actions for 30 days.
 
