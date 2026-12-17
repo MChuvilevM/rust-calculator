@@ -277,7 +277,10 @@ impl CalculatorApp {
                             .color(text_color),
                     )
                     .fill(fill)
-                    .stroke(Stroke::new(if *key == "=" { 2.0_f32 } else { 1.0_f32 }, border));
+                    .stroke(Stroke::new(
+                        if *key == "=" { 2.0_f32 } else { 1.0_f32 },
+                        border,
+                    ));
 
                     let response = ui.add_sized(Vec2::new(button_width, 62.0), button);
                     if response.clicked() {
